@@ -6,11 +6,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 import { GithubIcon, LinkedinIcon, MailIcon, HeartIcon } from "lucide-react";
+import { GITHUB_URL, LINKEDIN_URL, CONTACT_EMAIL } from "@/lib/seo-config";
 
 const socialLinks = [
-  { icon: GithubIcon, href: "https://github.com/can-yigit", label: "GitHub" },
-  { icon: LinkedinIcon, href: "https://linkedin.com/in/canyigit", label: "LinkedIn" },
-  { icon: MailIcon, href: "mailto:can@yigit.dev", label: "Email" },
+  { icon: GithubIcon, href: GITHUB_URL, label: "GitHub" },
+  { icon: LinkedinIcon, href: LINKEDIN_URL, label: "LinkedIn" },
+  { icon: MailIcon, href: `mailto:${CONTACT_EMAIL}`, label: "Email" },
 ];
 
 export default function Footer() {

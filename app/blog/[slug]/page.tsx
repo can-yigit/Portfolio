@@ -1,14 +1,50 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { getBlogPostBySlug, getAllBlogSlugs, getBlogPosts } from "@/lib/api";
 import ShareButton from "../../components/ShareButton";
+import { SITE_URL, AUTHOR_NAME } from "@/lib/seo-config";
 import "@/styles/blog/blog-detail.scss";
 
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getBlogPostBySlug(slug);
+
+  if (!post) {
+    return { title: "Post not found" };
+  }
+
+  const url = `/blog/${post.slug}`;
+  const authorNames = post.authors?.map((author) => author.name) ?? [AUTHOR_NAME];
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      url,
+      type: "article",
+      publishedTime: post.created_at,
+      modifiedTime: post.updated_at,
+      authors: authorNames,
+      images: post.image ? [{ url: post.image }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: post.image ? [post.image] : undefined,
+    },
+  };
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -33,8 +69,34 @@ export default async function BlogPostPage({ params }: PageProps) {
   const readingTime = Math.ceil(post.content.split(' ').length / 100);
   const author = post.authors?.[0];
 
+  const blogPostingSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: post.image ?? undefined,
+    datePublished: post.created_at,
+    dateModified: post.updated_at ?? post.created_at,
+    author: {
+      "@type": "Person",
+      name: author?.name ?? AUTHOR_NAME,
+    },
+    publisher: {
+      "@type": "Person",
+      name: AUTHOR_NAME,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${post.slug}`,
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
+      />
       <main className="blog-article">
         <nav className="blog-article-nav">
           <div className="blog-article-nav__container">
@@ -88,7 +150,8 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {post.image && (
           <div className="blog-article-image">
-            <img src={post.image} alt={post.title} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={post.image} alt={post.title} loading="eager" fetchPriority="high" />
           </div>
         )}
 

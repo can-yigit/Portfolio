@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/seo-config";
 
 const navItems = [
   { label: "Portfolio", href: "/" },
@@ -34,7 +35,7 @@ export default function PageHeader() {
 
           {/* Contact Button */}
           <a
-            href="mailto:info@canyigit.com"
+            href={`mailto:${CONTACT_EMAIL}`}
             className="px-4 py-1.5 text-sm font-medium text-white bg-neutral-900 rounded-full hover:bg-neutral-800 transition-colors"
           >
             Contact

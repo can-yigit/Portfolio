@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
+import { LINKEDIN_URL, GITHUB_URL, TWITTER_URL } from "@/lib/seo-config";
 
 interface NavItem {
   icon: React.ReactNode;
@@ -76,7 +77,7 @@ const socialLinks = [
       </svg>
     ),
     label: "LinkedIn",
-    href: "https://linkedin.com",
+    href: LINKEDIN_URL,
   },
   {
     icon: (
@@ -85,7 +86,7 @@ const socialLinks = [
       </svg>
     ),
     label: "GitHub",
-    href: "https://github.com",
+    href: GITHUB_URL,
   },
   {
     icon: (
@@ -94,7 +95,7 @@ const socialLinks = [
       </svg>
     ),
     label: "X (Twitter)",
-    href: "https://x.com",
+    href: TWITTER_URL,
   },
 ];
 

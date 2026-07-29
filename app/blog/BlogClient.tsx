@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { PinIcon, ClockIcon, TagIcon } from "lucide-react";
 import type { BlogPost, BlogCategory } from "@/lib/api";
 import AuthorStack from "./components/AuthorStack";
@@ -75,7 +76,13 @@ export default function BlogClient({ posts, categories }: BlogClientProps) {
                   <article className="blog-post">
                     <div className="blog-post__image">
                       {post.image && isValidImageUrl(post.image) ? (
-                        <img src={post.image} alt={post.title} />
+                        <Image
+                          src={post.image}
+                          alt={post.title}
+                          fill
+                          sizes="(max-width: 700px) 100vw, 700px"
+                          style={{ objectFit: "cover" }}
+                        />
                       ) : (
                         <div className="blog-post__placeholder">
                           <span>{post.title.charAt(0)}</span>

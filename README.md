@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Personal portfolio and blog of **Can Yigit** — full-stack developer & UI designer based in Bremen, Germany. Built with [Next.js](https://nextjs.org).
+
+Live at [canyigit.com](https://canyigit.com).
 
 ## Getting Started
 
